@@ -1,0 +1,39 @@
+name: __extract_zip
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive and remove temporary files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euxo pipefail
+          if [ ! -f long-haul-backend.zip ]; then echo "Archive already extracted"; exit 0; fi
+          tmp="$(mktemp -d)"
+          unzip -q long-haul-backend.zip -d "$tmp"
+          find "$tmp" -maxdepth 3 -print | sort
+          src="$tmp"
+          entries="$(find "$tmp" -mindepth 1 -maxdepth 1 | wc -l)"
+          if [ "$entries" -eq 1 ] && [ -d "$tmp/long-haul-backend" ]; then src="$tmp/long-haul-backend"; fi
+          rm -rf "$src/.git" "$src/__MACOSX"
+          cp -a "$src"/. .
+          rm -rf __MACOSX
+          rm -f long-haul-backend.zip .github/workflows/__extract_zip.yml
+          ls -la
+          find .github -type f -print || true
+          if [ -f .github/workflows/ci.yml ]; then echo "ci.yml present"; else echo "WARNING: .github/workflows/ci.yml not found"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git status --short
+          git commit -m "Extract long-haul-backend.zip and remove archive"
+          git push
+          gh workflow run ci.yml --ref main || echo "ci.yml could not be dispatched (it may not define workflow_dispatch)"
