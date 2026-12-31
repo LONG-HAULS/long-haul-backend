@@ -11,9 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract archive and remove temporary files
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract archive and stash workflow files
         run: |
           set -euxo pipefail
           if [ ! -f long-haul-backend.zip ]; then echo "Archive already extracted"; exit 0; fi
@@ -26,14 +24,16 @@ jobs:
           rm -rf "$src/.git" "$src/__MACOSX"
           cp -a "$src"/. .
           rm -rf __MACOSX
-          rm -f long-haul-backend.zip .github/workflows/__extract_zip.yml
+          rm -f long-haul-backend.zip
+          mkdir -p __extracted_workflows
+          for f in .github/workflows/*; do
+            if [ "$f" != ".github/workflows/__extract_zip.yml" ]; then mv "$f" "__extracted_workflows/$(basename "$f")"; fi
+          done
           ls -la
-          find .github -type f -print || true
-          if [ -f .github/workflows/ci.yml ]; then echo "ci.yml present"; else echo "WARNING: .github/workflows/ci.yml not found"; fi
+          find .github __extracted_workflows -type f -print || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -f
           git status --short
           git commit -m "Extract long-haul-backend.zip and remove archive"
-          git push
-          gh workflow run ci.yml --ref main || echo "ci.yml could not be dispatched (it may not define workflow_dispatch)"
+          git push origin HEAD:main
