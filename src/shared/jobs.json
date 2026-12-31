@@ -1,0 +1,82 @@
+[
+  {
+    "id": "job-1",
+    "title": "Dry Van \u2014 Dallas to Houston",
+    "from": "Dallas, TX",
+    "to": "Houston, TX",
+    "cargo": "dry-van",
+    "miles": 239,
+    "pay": 1850,
+    "xp": 120
+  },
+  {
+    "id": "job-2",
+    "title": "Refrigerated \u2014 Fort Worth to Austin",
+    "from": "Fort Worth, TX",
+    "to": "Austin, TX",
+    "cargo": "refrigerated",
+    "miles": 190,
+    "pay": 1620,
+    "xp": 105
+  },
+  {
+    "id": "job-3",
+    "title": "Flatbed Steel \u2014 Houston to San Antonio",
+    "from": "Houston, TX",
+    "to": "San Antonio, TX",
+    "cargo": "flatbed",
+    "miles": 197,
+    "pay": 2100,
+    "xp": 140
+  },
+  {
+    "id": "job-4",
+    "title": "Tanker Fuel \u2014 Midland to El Paso",
+    "from": "Midland, TX",
+    "to": "El Paso, TX",
+    "cargo": "tanker",
+    "miles": 305,
+    "pay": 2950,
+    "xp": 190
+  },
+  {
+    "id": "job-5",
+    "title": "Livestock \u2014 Amarillo to Lubbock",
+    "from": "Amarillo, TX",
+    "to": "Lubbock, TX",
+    "cargo": "livestock",
+    "miles": 124,
+    "pay": 1400,
+    "xp": 95
+  },
+  {
+    "id": "job-6",
+    "title": "Heavy Equipment \u2014 Dallas to Oklahoma City",
+    "from": "Dallas, TX",
+    "to": "Oklahoma City, OK",
+    "cargo": "heavy-equipment",
+    "miles": 206,
+    "pay": 3400,
+    "xp": 230
+  },
+  {
+    "id": "job-7",
+    "title": "Dry Van \u2014 San Antonio to Laredo",
+    "from": "San Antonio, TX",
+    "to": "Laredo, TX",
+    "cargo": "dry-van",
+    "miles": 154,
+    "pay": 1280,
+    "xp": 85
+  },
+  {
+    "id": "job-8",
+    "title": "Refrigerated \u2014 Houston to New Orleans",
+    "from": "Houston, TX",
+    "to": "New Orleans, LA",
+    "cargo": "refrigerated",
+    "miles": 348,
+    "pay": 3100,
+    "xp": 205
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "long-haul-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/node/server.js",
+    "start:python": "python3 src/python/server.py",
+    "test": "node tests/test.mjs",
+    "deploy:cloudflare": "wrangler deploy --config src/cloudflare/wrangler.toml",
+    "db:migrate": "wrangler d1 migrations apply long-haul-db --config src/cloudflare/wrangler.toml"
+  }
+}
